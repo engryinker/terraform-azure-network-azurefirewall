@@ -7,9 +7,11 @@ module "network-azurefirewall" {
 
   resource_group_name = "rg-example"
   location            = "eastus"
-  tags = {
-    environment = "dev"
-  }
+
+  workload    = "example"
+  env         = "dev"
+  owner       = "cloud-ops@copeland.com"
+  cost_center = "CC-7200"
 
   firewall_policies = {} # see README Inputs table / upstream module docs for the per-entry schema
   firewalls         = {} # see README Inputs table / upstream module docs for the per-entry schema

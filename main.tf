@@ -7,10 +7,10 @@ module "firewall_policy" {
   version  = "0.3.4"
   for_each = var.firewall_policies
 
-  name                                              = each.value.name
+  name                                              = local.firewall_policies_names[each.key]
   location                                          = var.location
   resource_group_name                               = var.resource_group_name
-  tags                                              = coalesce(each.value.tags, var.tags)
+  tags                                              = local.firewall_policies_tags[each.key]
   enable_telemetry                                  = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   firewall_policy_dns                               = each.value.firewall_policy_dns
   firewall_policy_sql_redirect_allowed              = each.value.firewall_policy_sql_redirect_allowed
@@ -36,10 +36,10 @@ module "firewall" {
   version  = "0.4.0"
   for_each = var.firewalls
 
-  name                                 = each.value.name
+  name                                 = local.firewalls_names[each.key]
   location                             = var.location
   resource_group_name                  = var.resource_group_name
-  tags                                 = coalesce(each.value.tags, var.tags)
+  tags                                 = local.firewalls_tags[each.key]
   enable_telemetry                     = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   diagnostic_settings                  = each.value.diagnostic_settings
   firewall_management_ip_configuration = each.value.firewall_management_ip_configuration
